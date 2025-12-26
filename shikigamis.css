@@ -1,0 +1,261 @@
+@import url('https://fonts.googleapis.com/css2?family=Teko:wght@300;500;700&family=Rajdhani:wght@500;700&family=Roboto+Mono:wght@400;700&display=swap');
+
+:root {
+    --sk-bg: #0b0b0d;
+    --sk-card-bg: #141417;
+    --sk-border: #2c2c31; 
+    --sk-accent: #7d2ae8;
+    --sk-accent-dim: rgba(125, 42, 232, 0.15);
+    --sk-text-main: #e1e1e6;
+    --sk-text-dim: #8d8d99;
+    --sk-alert: #ff3366;
+}
+
+.shikigami-hud {
+    max-width: 700px;
+    margin: 20px auto;
+    background-color: var(--sk-bg);
+    border: 1px solid var(--sk-border);
+    font-family: 'Rajdhani', sans-serif;
+    color: var(--sk-text-main);
+    box-shadow: 0 0 40px #000;
+    position: relative;
+    clip-path: polygon(
+        0 0, 100% 0, 
+        100% calc(100% - 30px), calc(100% - 30px) 100%, 
+        0 100%
+    );
+}
+
+.shikigami-hud::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 4px;
+    background: linear-gradient(90deg, var(--sk-accent), transparent);
+    z-index: 2;
+}
+
+.sk-header {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    background: linear-gradient(180deg, var(--sk-card-bg), var(--sk-bg));
+    border-bottom: 1px solid var(--sk-border);
+}
+
+.sk-avatar-frame {
+    width: 140px; height: 140px;
+    border: 2px solid var(--sk-accent);
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: #000;
+}
+
+.sk-avatar-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: sepia(20%) contrast(1.1);
+}
+
+.sk-header-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.sk-name {
+    font-family: 'Teko', sans-serif;
+    font-size: 2.8em;
+    line-height: 0.9em;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 5px;
+    text-shadow: 0 0 15px rgba(125, 42, 232, 0.6);
+}
+
+.sk-rank-badge {
+    display: inline-block;
+    background: var(--sk-accent-dim);
+    border: 1px solid var(--sk-accent);
+    color: var(--sk-accent);
+    padding: 2px 10px;
+    font-size: 0.8em;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    width: fit-content;
+}
+
+.sk-stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--sk-border);
+    border-bottom: 1px solid var(--sk-border);
+}
+
+.sk-stat-cell {
+    background: var(--sk-bg);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.sk-label {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.7em;
+    color: var(--sk-text-dim);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.sk-value {
+    font-family: 'Teko', sans-serif;
+    font-size: 2em;
+    line-height: 1em;
+    color: #fff;
+}
+
+.sk-value small { font-size: 0.5em; color: var(--sk-text-dim); }
+
+.sk-formula {
+    font-size: 0.7em;
+    color: #555;
+    margin-top: 5px;
+    font-style: italic;
+}
+
+.sk-attributes-container {
+    grid-column: 1 / -1;
+    background: var(--sk-card-bg);
+    padding: 15px 20px;
+    border-top: 1px solid var(--sk-border);
+}
+
+.sk-attr-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    border-bottom: 1px dashed var(--sk-border);
+    padding-bottom: 5px;
+}
+
+.sk-attr-title {
+    color: var(--sk-accent);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.sk-attr-points {
+    font-size: 0.8em;
+    color: var(--sk-text-dim);
+    background: #000;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.sk-attr-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.sk-attr-name {
+    width: 80px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.sk-attr-bar-bg {
+    flex: 1;
+    height: 6px;
+    background: #222;
+    margin: 0 15px;
+    position: relative;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.sk-attr-bar-fill {
+    height: 100%;
+    background: var(--sk-text-dim);
+    width: 50%;
+    opacity: 0.3;
+}
+
+.sk-attr-input-area {
+    width: 60px;
+    text-align: right;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 1.2em;
+    color: var(--sk-accent);
+    font-weight: bold;
+    border: 1px solid var(--sk-border);
+    background: #000;
+    padding: 2px 5px;
+}
+
+.sk-body {
+    padding: 25px;
+}
+
+.sk-section-header {
+    font-family: 'Teko', sans-serif;
+    font-size: 1.4em;
+    color: #fff;
+    border-left: 4px solid var(--sk-alert);
+    padding-left: 10px;
+    margin: 25px 0 15px 0;
+    text-transform: uppercase;
+}
+
+.sk-text-block {
+    font-size: 0.95em;
+    line-height: 1.6;
+    color: #ccc;
+    background: rgba(0,0,0,0.2);
+    padding: 15px;
+    border: 1px solid var(--sk-border);
+    text-align: justify;
+}
+
+.sk-skill-box {
+    margin-top: 15px;
+    border: 1px solid var(--sk-border);
+    background: var(--sk-card-bg);
+}
+
+.sk-skill-title {
+    background: #222;
+    padding: 8px 15px;
+    font-weight: bold;
+    color: var(--sk-text-main);
+    font-size: 0.9em;
+    border-bottom: 1px solid var(--sk-border);
+}
+
+.sk-skill-desc {
+    padding: 15px;
+    font-size: 0.9em;
+    color: var(--sk-text-dim);
+}
+
+.sk-footer {
+    display: flex;
+    background: #08080a;
+    border-top: 1px solid var(--sk-border);
+    padding: 10px 20px;
+    justify-content: space-between;
+    font-size: 0.75em;
+    color: #666;
+    font-family: 'Roboto Mono', monospace;
+    text-transform: uppercase;
+}
+
+.sk-footer span strong { color: var(--sk-alert); }
